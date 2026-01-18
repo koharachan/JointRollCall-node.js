@@ -1,0 +1,51 @@
+{
+  "name": "sjdm",
+  "version": "1.0.0",
+  "description": "随机点名联合版本v1",
+  "main": "main.js",
+  "scripts": {
+    "dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "build:web": "vite build",
+    "start": "electron .",
+    "build": "npm run build:web && electron-builder"
+  },
+  "dependencies": {
+    "axios": "^0.27.2",
+    "express": "^4.18"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.4",
+    "concurrently": "^8",
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3",
+    "vite": "^5.4.21",
+    "vue": "^3.5.26",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.meowhead.random-name",
+    "productName": "随机点名",
+    "copyright": "Copyright 小原酱 © 2026",
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "files": [
+      "dist/**/*",
+      "main.js",
+      "server.js",
+      "node_modules/**/*",
+      "package.json"
+    ]
+  }
+}
